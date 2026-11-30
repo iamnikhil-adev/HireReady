@@ -39,7 +39,7 @@ export function DashboardSidebar() {
               <div className="h-6 w-6 rounded-md bg-primary flex items-center justify-center shrink-0">
                 <FileText className="h-3 w-3 text-primary-foreground" />
               </div>
-              {!collapsed && <span className="font-bold text-foreground">ResumAI</span>}
+              {!collapsed && <span className="font-bold text-foreground">HireReady</span>}
             </div>
           </SidebarGroupLabel>
           <SidebarGroupContent>
