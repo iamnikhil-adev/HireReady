@@ -176,7 +176,7 @@ export default function DashboardLens() {
         {/* Header */}
         <div className="flex flex-col gap-1">
           <h1 className="text-2xl font-bold text-[hsl(var(--lens-foreground))] flex items-center gap-2">
-            <Crosshair className="h-6 w-6 text-primary" /> ResumAI Lens
+            <Crosshair className="h-6 w-6 text-primary" /> HireReady Lens
           </h1>
           <p className="text-sm text-[hsl(var(--lens-muted-fg))]">
             Career intelligence — match your resume to any job and get a personalized action plan
