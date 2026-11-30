@@ -1,9 +1,9 @@
 # Hi 🫶
-# ResumAI
+# HireReady
 
 **AI-powered resume builder, ATS scorer, and job-match analyzer — all in one dashboard.**
 
-ResumAI helps job seekers build resumes that actually get past applicant tracking systems. Build your resume with a live preview, get an instant AI-driven ATS score, and run a deep "Lens" analysis against any job description to get a personalized skill-gap roadmap.
+HireReady helps job seekers build resumes that actually get past applicant tracking systems. Build your resume with a live preview, get an instant AI-driven ATS score, and run a deep "Lens" analysis against any job description to get a personalized skill-gap roadmap.
 
 ---
 
@@ -38,8 +38,8 @@ Every AI feature runs through a Supabase Edge Function that calls an LLM gateway
 
 ```bash
 # Clone
-git clone https://github.com/iamnikhil-adev/resumai-pro.git
-cd resumai-pro
+git clone https://github.com/iamnikhil-adev/hireready.git
+cd hireready
 
 # Install dependencies
 npm install
