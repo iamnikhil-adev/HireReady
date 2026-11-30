@@ -106,7 +106,7 @@ export default function Landing() {
 
       {/* Footer */}
       <footer className="border-t border-border py-6 text-center text-sm text-muted-foreground">
-        © {new Date().getFullYear()} ResumAI. Built for job seekers.
+        © {new Date().getFullYear()} HireReady. Built for job seekers.
       </footer>
     </div>
   );
