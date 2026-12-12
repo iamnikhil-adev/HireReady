@@ -1,4 +1,3 @@
-# Hi 🫶
 # HireReady
 
 **AI-powered resume builder, ATS scorer, and job-match analyzer — all in one dashboard.**
