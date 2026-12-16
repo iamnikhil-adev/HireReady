@@ -200,6 +200,8 @@ npm run dev
 
 Open <http://localhost:5173>.
 
+**See the splash screen:** open <http://localhost:5173/?splash=1>, or use *Replay the intro* in the site footer.
+
 | Script | Does |
 |---|---|
 | `npm run dev` | start the dev server |
@@ -223,4 +225,14 @@ Released under the [MIT License](LICENSE).
 
 ---
 
-<div align="center">Built by <a href="https://github.com/iamnikhil-adev">Nikhil Chandwani</a></div>
+<div align="center">
+
+### Get in touch
+
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-nikhil--chandwani-2a35d4?style=flat-square&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/nikhil-chandwani/)
+[![Instagram](https://img.shields.io/badge/Instagram-i.am.nikhil.__-ffb300?style=flat-square&logo=instagram&logoColor=white)](https://www.instagram.com/i.am.nikhil._/)
+[![Email](https://img.shields.io/badge/Email-chandwani.n.m%40gmail.com-11113a?style=flat-square&logo=gmail&logoColor=white)](mailto:chandwani.n.m@gmail.com)
+
+Built by [**Nikhil Chandwani**](https://github.com/iamnikhil-adev)
+
+</div>
