@@ -24,6 +24,12 @@ export default function Splash() {
     return () => { cancelAnimationFrame(raf); document.body.style.overflow = ""; };
   }, [phase === "run"]); // eslint-disable-line react-hooks/exhaustive-deps
 
+  useEffect(() => {
+    const replay = () => { setN(0); setPhase("run"); window.scrollTo({ top: 0 }); };
+    window.addEventListener("hr:splash", replay);
+    return () => window.removeEventListener("hr:splash", replay);
+  }, []);
+
   if (phase === "gone") return null;
   const open = phase === "open";
   const ease = "cubic-bezier(.76,0,.24,1)";
@@ -40,7 +46,9 @@ export default function Splash() {
         </div>
       </div>
       <div className="absolute bottom-8 left-8 right-8 flex items-end justify-between text-foreground" style={{ opacity: open ? 0 : 1, transition: "opacity .3s ease" }}>
-        <span className="text-sm text-muted-foreground">Warming up the resume desk</span>
+        <span className="text-sm text-muted-foreground">
+          Built by <span className="font-display text-lg italic text-foreground">Nikhil Chandwani</span>
+        </span>
         <span className="font-display text-7xl leading-none tabular-nums">{n}</span>
       </div>
       <div className="absolute bottom-0 left-0 h-1 bg-odd" style={{ width: `${n}%`, opacity: open ? 0 : 1 }} />
