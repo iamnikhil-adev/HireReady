@@ -83,7 +83,7 @@ export default function DashboardBuilder() {
   }
 
   return (
-    <div className="flex flex-col h-full">
+    <div className="flex flex-col h-full min-w-0">
       {/* Toolbar */}
       <div className="flex items-center gap-3 px-4 py-2 border-b border-border bg-card">
         <Input
@@ -108,7 +108,7 @@ export default function DashboardBuilder() {
         <aside className="w-full lg:w-[480px] xl:w-[520px] shrink-0 overflow-y-auto border-r border-border bg-card p-6">
           <ResumeForm data={data} onChange={setData} />
         </aside>
-        <main className="hidden lg:flex flex-1 overflow-auto items-start justify-center bg-muted/50 p-8">
+        <main className="hidden lg:flex flex-1 min-w-0 overflow-auto items-start justify-center bg-muted/50 p-8">
           <div className="origin-top" style={{ transform: "scale(0.75)" }}>
             <ResumePreview ref={previewRef} data={data} />
           </div>

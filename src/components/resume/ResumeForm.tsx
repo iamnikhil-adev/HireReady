@@ -31,7 +31,7 @@ interface Props {
 const SectionHeader = ({ icon: Icon, title }: { icon: React.ElementType; title: string }) => (
   <div className="flex items-center gap-2 mb-4 pb-2 border-b border-border">
     <Icon className="h-5 w-5 text-primary" />
-    <h2 className="text-sm font-semibold uppercase tracking-wider text-foreground">{title}</h2>
+    <h2 className="font-sans text-base font-semibold text-foreground">{title}</h2>
   </div>
 );
 
@@ -190,7 +190,7 @@ export default function ResumeForm({ data, onChange }: Props) {
         <div className="flex items-center justify-between mb-4 pb-2 border-b border-border">
           <div className="flex items-center gap-2">
             <FileText className="h-5 w-5 text-primary" />
-            <h2 className="text-sm font-semibold uppercase tracking-wider text-foreground">Professional Summary</h2>
+            <h2 className="font-sans text-base font-semibold text-foreground">Professional Summary</h2>
           </div>
           <MagicButton loading={polishing === "summary"} onClick={async () => {
             const polished = await polishText(data.summary, "summary", "summary");
@@ -211,7 +211,7 @@ export default function ResumeForm({ data, onChange }: Props) {
         <div className="flex items-center justify-between mb-4 pb-2 border-b border-border">
           <div className="flex items-center gap-2">
             <Briefcase className="h-5 w-5 text-primary" />
-            <h2 className="text-sm font-semibold uppercase tracking-wider text-foreground">Experience</h2>
+            <h2 className="font-sans text-base font-semibold text-foreground">Experience</h2>
           </div>
           <Button type="button" size="sm" variant="outline" onClick={addExperience} className="gap-1.5 text-xs">
             <Plus className="h-3.5 w-3.5" /> Add
@@ -273,7 +273,7 @@ export default function ResumeForm({ data, onChange }: Props) {
         <div className="flex items-center justify-between mb-4 pb-2 border-b border-border">
           <div className="flex items-center gap-2">
             <GraduationCap className="h-5 w-5 text-primary" />
-            <h2 className="text-sm font-semibold uppercase tracking-wider text-foreground">Education</h2>
+            <h2 className="font-sans text-base font-semibold text-foreground">Education</h2>
           </div>
           <Button type="button" size="sm" variant="outline" onClick={addEducation} className="gap-1.5 text-xs">
             <Plus className="h-3.5 w-3.5" /> Add
@@ -311,7 +311,7 @@ export default function ResumeForm({ data, onChange }: Props) {
         <div className="flex items-center justify-between mb-4 pb-2 border-b border-border">
           <div className="flex items-center gap-2">
             <FolderKanban className="h-5 w-5 text-primary" />
-            <h2 className="text-sm font-semibold uppercase tracking-wider text-foreground">Projects</h2>
+            <h2 className="font-sans text-base font-semibold text-foreground">Projects</h2>
           </div>
           <Button type="button" size="sm" variant="outline" onClick={addProject} className="gap-1.5 text-xs">
             <Plus className="h-3.5 w-3.5" /> Add

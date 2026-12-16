@@ -35,7 +35,7 @@ export function DashboardSidebar() {
     <Sidebar collapsible="icon">
       <SidebarContent>
         <SidebarGroup>
-          <SidebarGroupLabel>
+          <SidebarGroupLabel className="h-14 px-3">
             {collapsed ? <LogoMark className="h-6 w-6 text-primary" /> : <Logo markClassName="h-6 w-6 text-primary" className="[&_span]:text-xl" />}
           </SidebarGroupLabel>
           <SidebarGroupContent>

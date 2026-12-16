@@ -164,7 +164,7 @@ export default function DashboardLens() {
         <div className="h-16 w-16 rounded-2xl bg-[hsl(var(--lens-accent))] mx-auto flex items-center justify-center">
           <Crosshair className="h-8 w-8 text-primary" />
         </div>
-        <h2 className="text-xl font-semibold text-[hsl(var(--lens-foreground))]">No resumes found</h2>
+        <h2 className="text-3xl text-[hsl(var(--lens-foreground))]">No resumes found</h2>
         <p className="text-[hsl(var(--lens-muted-fg))]">Create a resume first, then use Lens to match it against jobs.</p>
       </div>
     );
@@ -175,11 +175,11 @@ export default function DashboardLens() {
       <div className="p-6 max-w-5xl mx-auto space-y-6">
         {/* Header */}
         <div className="flex flex-col gap-1">
-          <h1 className="text-2xl font-bold text-[hsl(var(--lens-foreground))] flex items-center gap-2">
-            <Crosshair className="h-6 w-6 text-primary" /> HireReady Lens
+          <h1 className="text-5xl text-[hsl(var(--lens-foreground))] flex items-center gap-3">
+            <Crosshair className="h-8 w-8 text-primary" /> Lens
           </h1>
           <p className="text-sm text-[hsl(var(--lens-muted-fg))]">
-            Career intelligence — match your resume to any job and get a personalized action plan
+            Match a resume to any job posting and get a plan for closing the gaps.
           </p>
         </div>
 

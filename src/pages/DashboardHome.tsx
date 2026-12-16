@@ -69,7 +69,7 @@ export default function DashboardHome() {
     <div className="p-6 max-w-5xl mx-auto space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-5xl font-medium text-foreground">My resumes</h1>
+          <h1 className="text-5xl text-foreground">My resumes</h1>
           <p className="mt-1 text-muted-foreground">Edit, score and match every version in one place.</p>
         </div>
         <Button onClick={createResume} className="gap-2 rounded-full">
@@ -88,7 +88,7 @@ export default function DashboardHome() {
           <div className="h-16 w-16 rounded-2xl bg-accent mx-auto flex items-center justify-center">
             <FileText className="h-8 w-8 text-primary" />
           </div>
-          <h2 className="text-xl font-semibold text-foreground">No resumes yet</h2>
+          <h2 className="text-3xl text-foreground">No resumes yet</h2>
           <p className="text-muted-foreground">Create your first resume to get started</p>
           <Button onClick={createResume} className="gap-2">
             <Plus className="h-4 w-4" /> Create Resume

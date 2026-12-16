@@ -14,18 +14,14 @@ import DashboardAts from "./pages/DashboardAts";
 import DashboardLens from "./pages/DashboardLens";
 import DashboardSettings from "./pages/DashboardSettings";
 import NotFound from "./pages/NotFound";
-import { ThemeProvider } from "@/themes/ThemeProvider";
 import Splash from "@/components/brand/Splash";
-import ThemeSwitcher from "@/components/brand/ThemeSwitcher";
 
 const queryClient = new QueryClient();
 
 const App = () => (
-  <ThemeProvider>
   <QueryClientProvider client={queryClient}>
     <AuthProvider>
       <Splash />
-      <ThemeSwitcher />
       <TooltipProvider>
         <Toaster />
         <Sonner />
@@ -53,7 +49,6 @@ const App = () => (
       </TooltipProvider>
     </AuthProvider>
   </QueryClientProvider>
-  </ThemeProvider>
 );
 
 export default App;

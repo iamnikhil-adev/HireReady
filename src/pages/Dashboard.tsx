@@ -7,7 +7,7 @@ export default function Dashboard() {
     <SidebarProvider>
       <div className="min-h-screen flex w-full">
         <DashboardSidebar />
-        <div className="flex-1 flex flex-col">
+        <div className="flex-1 min-w-0 flex flex-col">
           <header className="h-12 flex items-center border-b border-border px-4 bg-card">
             <SidebarTrigger className="mr-2" />
           </header>

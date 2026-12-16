@@ -16,12 +16,12 @@ const ResumePreview = forwardRef<HTMLDivElement, Props>(({ data }, ref) => {
   return (
     <div
       ref={ref}
-      className="bg-white text-gray-900 shadow-2xl"
+      className="resume-sheet bg-white text-gray-900 shadow-2xl"
       style={{
         width: "8.5in",
         minHeight: "11in",
         padding: "0.75in 0.85in",
-        fontFamily: "'Inter', system-ui, sans-serif",
+        fontFamily: "'Inter Variable', 'Inter', system-ui, sans-serif",
         fontSize: "10pt",
         lineHeight: "1.45",
       }}

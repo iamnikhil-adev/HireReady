@@ -4,7 +4,8 @@ import { ResumeData, defaultResumeData } from "@/types/resume";
 import ResumeForm from "@/components/resume/ResumeForm";
 import ResumePreview from "@/components/resume/ResumePreview";
 import { Button } from "@/components/ui/button";
-import { Download, FileText } from "lucide-react";
+import { Download } from "lucide-react";
+import { Logo } from "@/components/brand/Logo";
 
 export default function Index() {
   const [data, setData] = useState<ResumeData>(defaultResumeData);
@@ -19,14 +20,7 @@ export default function Index() {
     <div className="min-h-screen flex flex-col bg-background">
       {/* Top bar */}
       <header className="sticky top-0 z-30 flex items-center justify-between px-6 py-3 bg-card border-b border-border shadow-sm">
-        <div className="flex items-center gap-2.5">
-          <div className="h-8 w-8 rounded-lg bg-primary flex items-center justify-center">
-            <FileText className="h-4 w-4 text-primary-foreground" />
-          </div>
-          <span className="text-lg font-bold tracking-tight text-foreground">
-            Resum<span className="text-primary">AI</span>
-          </span>
-        </div>
+        <Logo markClassName="h-7 w-7 text-primary" />
         <Button onClick={() => handlePrint()} className="gap-2">
           <Download className="h-4 w-4" />
           Download PDF

@@ -56,7 +56,7 @@ export default function Auth() {
         <Backdrop />
         <div className="relative max-w-md">
           <Logo className="mb-10" markClassName="h-9 w-9 text-primary" />
-          <h1 className="text-5xl leading-[1.02] font-medium">Build the resume the filter lets through.</h1>
+          <h1 className="text-6xl leading-[1.02]">Build the resume the filter lets through.</h1>
           <p className="mt-5 text-lg text-muted-foreground">
             Live preview, an ATS score out of 100, and a match against the job you want.
           </p>
@@ -76,7 +76,7 @@ export default function Auth() {
           </Button>
 
           <div>
-            <h2 className="text-4xl font-medium text-foreground">
+            <h2 className="text-5xl text-foreground">
               {isLogin ? "Welcome back" : "Create account"}
             </h2>
             <p className="text-muted-foreground mt-1">

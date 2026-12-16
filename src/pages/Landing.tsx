@@ -14,7 +14,6 @@ import ScrollReveal from "@/components/bits/ScrollReveal";
 import SpotlightCard from "@/components/bits/SpotlightCard";
 import CountUp from "@/components/bits/CountUp";
 import Magnet from "@/components/bits/Magnet";
-import { useTheme } from "@/themes/ThemeProvider";
 import { cn } from "@/lib/utils";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -40,7 +39,6 @@ const steps = [
 export default function Landing() {
   const navigate = useNavigate();
   const { user } = useAuth();
-  const { theme } = useTheme();
   const go = () => navigate(user ? "/dashboard" : "/auth");
   const bar = useRef<HTMLDivElement>(null);
   const [scrolled, setScrolled] = useState(false);
@@ -78,8 +76,6 @@ export default function Landing() {
     return () => { tween.scrollTrigger?.kill(); tween.kill(); };
   }, []);
 
-  const ink = theme.mode === "dark" ? "#f1ebf7" : "#11113a";
-
   return (
     <div className="relative min-h-screen bg-background text-foreground overflow-x-clip">
       <div ref={bar} className="fixed left-0 top-0 z-[55] h-[3px] w-full origin-left bg-odd" style={{ transform: "scaleX(0)" }} />
@@ -106,7 +102,7 @@ export default function Landing() {
           <div>
             <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-border bg-card/60 px-3.5 py-1.5 text-sm backdrop-blur">
               <span className="h-2 w-2 rounded-full bg-odd" style={{ animation: "hr-pulse 2s infinite" }} />
-              <ShinyText text="Resume builder, ATS scorer and job matcher" color={theme.mode === "dark" ? "#a898b8" : "#5d5e86"} shineColor={ink} speed={4} />
+              <ShinyText text="Resume builder, ATS scorer and job matcher" color="#5d5e86" shineColor="#11113a" speed={4} />
             </div>
             <SplitText text="A resume that gets read." tag="h1" className="text-[clamp(2.9rem,7.4vw,5.8rem)] font-medium leading-[0.98]" splitType="words" trigger="load" delay={70} duration={1.1} textAlign="left" />
             <p className="mt-6 max-w-[34rem] text-lg leading-relaxed text-muted-foreground">
@@ -146,7 +142,7 @@ export default function Landing() {
         <h2 className="max-w-2xl text-[clamp(2.2rem,5vw,3.8rem)] leading-[1.02]">Everything between a blank page and a sent application</h2>
         <div className="mt-14 grid gap-4 md:grid-cols-3">
           {features.map((f, i) => (
-            <SpotlightCard key={f.title} theme={theme.mode} spotlightColor={theme.mode === "dark" ? `${theme.primary}55` : `${theme.primary}33`} className={cn("!rounded-2xl !p-7", f.span, i === 0 && "md:!p-9")}>
+            <SpotlightCard key={f.title} theme="light" spotlightColor="#2a35d433" className={cn("!rounded-2xl !p-7", f.span, i === 0 && "md:!p-9")}>
               <f.icon className="h-6 w-6 text-primary" />
               <h3 className="mt-8 text-xl font-semibold leading-snug">{f.title}</h3>
               <p className="mt-2 max-w-md text-[15px] leading-relaxed text-muted-foreground">{f.body}</p>
