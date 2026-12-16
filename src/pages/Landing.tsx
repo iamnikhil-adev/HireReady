@@ -1,112 +1,204 @@
+import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { Button } from "@/components/ui/button";
-import { FileText, Sparkles, Target, Download, ArrowRight, CheckCircle } from "lucide-react";
+import Lenis from "lenis";
+import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { ArrowRight, ArrowUpRight, FileText, Target, Crosshair, Sparkles, ClipboardPaste, CloudUpload } from "lucide-react";
 import { useAuth } from "@/contexts/AuthContext";
+import { Logo } from "@/components/brand/Logo";
+import Backdrop from "@/components/landing/Backdrop";
+import ResumeMock from "@/components/landing/ResumeMock";
+import SplitText from "@/components/bits/SplitText";
+import ShinyText from "@/components/bits/ShinyText";
+import ScrollReveal from "@/components/bits/ScrollReveal";
+import SpotlightCard from "@/components/bits/SpotlightCard";
+import CountUp from "@/components/bits/CountUp";
+import Magnet from "@/components/bits/Magnet";
+import { useTheme } from "@/themes/ThemeProvider";
+import { cn } from "@/lib/utils";
+
+gsap.registerPlugin(ScrollTrigger);
+
+const keywords = ["React", "Led a team of 6", "Stakeholder management", "TypeScript", "Roadmap ownership", "Cut costs by 22%", "OKRs", "Python", "Shipped to 40k users", "A/B testing", "Mentoring", "SQL", "Incident response", "Design systems"];
 
 const features = [
-  { icon: Sparkles, title: "AI-Powered Polish", desc: "Let AI refine your resume language for maximum impact." },
-  { icon: Target, title: "ATS Score Checker", desc: "Get instant feedback on how well your resume passes ATS filters." },
-  { icon: Download, title: "Export as PDF", desc: "Download beautifully formatted, print-ready resumes." },
+  { icon: FileText, title: "Resume builder with a live page", body: "Edit on the left, watch the finished page on the right. Reorder sections by dragging, then export a print-ready PDF in one click.", span: "md:col-span-2" },
+  { icon: Target, title: "ATS score out of 100", body: "Keywords, formatting, achievements and action verbs scored separately, with the keywords found and missing.", span: "" },
+  { icon: Crosshair, title: "Lens: match a job description", body: "Paste the posting. Get a match score, a skill-gap roadmap, project ideas and quick wins for that exact role.", span: "" },
+  { icon: Sparkles, title: "Polish the wording", body: "Rewrite summaries and bullets into sharper, action-verb-led lines that read well to people and software.", span: "" },
+  { icon: ClipboardPaste, title: "Paste an old resume, skip the retyping", body: "Drop in plain text and it is split into fields you can edit.", span: "" },
+  { icon: CloudUpload, title: "Versions saved to your account", body: "Keep one resume per role, come back later, and re-run the analysis whenever you change it.", span: "md:col-span-3" },
 ];
 
-const benefits = [
-  "Multiple resume templates",
-  "Real-time live preview",
-  "Drag & reorder sections",
-  "Keyword optimization",
-  "Section-wise AI feedback",
-  "One-click PDF export",
+const steps = [
+  { t: "Write it, or paste what you have", d: "Start from a blank page or paste an existing resume. Fields fill themselves." },
+  { t: "See the score the software sees", d: "An ATS read-out with found and missing keywords, ranked fixes, and weak verbs flagged in place." },
+  { t: "Point it at the job", d: "Lens compares your resume with the posting and lists the gaps worth closing first." },
+  { t: "Export and apply", d: "One click gives a clean PDF that parses the way you built it." },
 ];
 
 export default function Landing() {
   const navigate = useNavigate();
   const { user } = useAuth();
+  const { theme } = useTheme();
+  const go = () => navigate(user ? "/dashboard" : "/auth");
+  const bar = useRef<HTMLDivElement>(null);
+  const [scrolled, setScrolled] = useState(false);
+  const [active, setActive] = useState(0);
+  const stepRefs = useRef<(HTMLLIElement | null)[]>([]);
 
-  const handleCTA = () => {
-    navigate(user ? "/dashboard" : "/auth");
-  };
+  useEffect(() => {
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const lenis = reduce ? null : new Lenis({ duration: 1.15, easing: (t) => 1 - Math.pow(1 - t, 4) });
+    const raf = (t: number) => lenis?.raf(t * 1000);
+    lenis?.on("scroll", ScrollTrigger.update);
+    gsap.ticker.add(raf);
+    gsap.ticker.lagSmoothing(0);
+    const onScroll = () => {
+      const h = document.documentElement.scrollHeight - innerHeight;
+      if (bar.current) bar.current.style.transform = `scaleX(${h > 0 ? scrollY / h : 0})`;
+      setScrolled(scrollY > 40);
+    };
+    addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+    return () => { removeEventListener("scroll", onScroll); gsap.ticker.remove(raf); lenis?.destroy(); };
+  }, []);
+
+  useEffect(() => {
+    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) setActive(Number((e.target as HTMLElement).dataset.i)); }), { rootMargin: "-45% 0px -45% 0px" });
+    stepRefs.current.forEach((el) => el && io.observe(el));
+    return () => io.disconnect();
+  }, []);
+
+  // parallax on the hero resume
+  useEffect(() => {
+    const el = document.querySelector<HTMLElement>("[data-parallax]");
+    if (!el) return;
+    const tween = gsap.to(el, { yPercent: -10, ease: "none", scrollTrigger: { trigger: el, start: "top 80%", end: "bottom top", scrub: true } });
+    return () => { tween.scrollTrigger?.kill(); tween.kill(); };
+  }, []);
+
+  const ink = theme.mode === "dark" ? "#f1ebf7" : "#11113a";
 
   return (
-    <div className="min-h-screen bg-background">
-      {/* Nav */}
-      <header className="sticky top-0 z-30 border-b border-border bg-card/80 backdrop-blur-sm">
-        <div className="container mx-auto flex items-center justify-between px-6 py-3">
-          <div className="flex items-center gap-2.5">
-            <div className="h-8 w-8 rounded-lg bg-primary flex items-center justify-center">
-              <FileText className="h-4 w-4 text-primary-foreground" />
-            </div>
-            <span className="text-lg font-bold tracking-tight text-foreground">
-              Resum<span className="text-primary">AI</span>
-            </span>
-          </div>
-          <div className="flex items-center gap-3">
-            {user ? (
-              <Button onClick={() => navigate("/dashboard")}>Dashboard</Button>
-            ) : (
-              <>
-                <Button variant="ghost" onClick={() => navigate("/auth")}>Sign In</Button>
-                <Button onClick={() => navigate("/auth")}>Get Started</Button>
-              </>
-            )}
+    <div className="relative min-h-screen bg-background text-foreground overflow-x-clip">
+      <div ref={bar} className="fixed left-0 top-0 z-[55] h-[3px] w-full origin-left bg-odd" style={{ transform: "scaleX(0)" }} />
+
+      <header className={cn("fixed inset-x-0 top-0 z-50 transition-all duration-500", scrolled ? "py-2" : "py-4")}>
+        <div className={cn("mx-auto flex max-w-6xl items-center justify-between px-5 transition-all duration-500", scrolled && "mx-3 rounded-full border border-border bg-background/70 py-2 shadow-xl backdrop-blur-xl md:mx-auto md:max-w-4xl")}>
+          <Logo markClassName="h-7 w-7 text-primary" />
+          <nav className="hidden items-center gap-8 text-sm text-muted-foreground md:flex">
+            <a href="#features" className="transition-colors hover:text-foreground">Features</a>
+            <a href="#how" className="transition-colors hover:text-foreground">How it works</a>
+            <a href="#start" className="transition-colors hover:text-foreground">Start</a>
+          </nav>
+          <div className="flex items-center gap-2">
+            {!user && <button onClick={() => navigate("/auth")} className="hidden px-3 py-2 text-sm text-muted-foreground transition-colors hover:text-foreground sm:block">Sign in</button>}
+            <button onClick={go} className="rounded-full bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground transition-transform hover:scale-[1.04] active:scale-95">{user ? "Dashboard" : "Get started"}</button>
           </div>
         </div>
       </header>
 
       {/* Hero */}
-      <section className="container mx-auto px-6 py-24 text-center">
-        <div className="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-accent px-4 py-1.5 text-sm text-primary mb-6">
-          <Sparkles className="h-3.5 w-3.5" /> AI-Powered Resume Builder
-        </div>
-        <h1 className="text-4xl md:text-6xl font-bold text-foreground leading-tight max-w-3xl mx-auto">
-          AI Resume Optimizer <br className="hidden md:block" />
-          <span className="text-primary">&amp; ATS Checker</span>
-        </h1>
-        <p className="text-lg text-muted-foreground mt-6 max-w-xl mx-auto">
-          Build professional, ATS-optimized resumes in minutes. Get AI-powered feedback and land more interviews.
-        </p>
-        <div className="flex items-center justify-center gap-4 mt-8">
-          <Button size="lg" onClick={handleCTA} className="gap-2 text-base px-8">
-            Get Started <ArrowRight className="h-4 w-4" />
-          </Button>
-          <Button size="lg" variant="outline" onClick={handleCTA} className="gap-2 text-base px-8">
-            Upload Resume
-          </Button>
+      <section className="relative isolate min-h-[100svh] overflow-hidden pt-28">
+        <Backdrop />
+        <div className="relative mx-auto grid max-w-6xl items-center gap-14 px-5 pb-28 pt-8 lg:grid-cols-[1.05fr_.95fr]">
+          <div>
+            <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-border bg-card/60 px-3.5 py-1.5 text-sm backdrop-blur">
+              <span className="h-2 w-2 rounded-full bg-odd" style={{ animation: "hr-pulse 2s infinite" }} />
+              <ShinyText text="Resume builder, ATS scorer and job matcher" color={theme.mode === "dark" ? "#a898b8" : "#5d5e86"} shineColor={ink} speed={4} />
+            </div>
+            <SplitText text="A resume that gets read." tag="h1" className="text-[clamp(2.9rem,7.4vw,5.8rem)] font-medium leading-[0.98]" splitType="words" trigger="load" delay={70} duration={1.1} textAlign="left" />
+            <p className="mt-6 max-w-[34rem] text-lg leading-relaxed text-muted-foreground">
+              Build it with a live preview, score it the way an applicant tracking system would, then match it to the exact job you want.
+            </p>
+            <div className="mt-9 flex flex-wrap items-center gap-4">
+              <Magnet padding={60} magnetStrength={4}>
+                <button onClick={go} className="group inline-flex items-center gap-2 rounded-full bg-primary px-7 py-4 text-base font-semibold text-primary-foreground shadow-[0_18px_50px_-14px_hsl(var(--primary)/.8)] transition-transform active:scale-95">
+                  Build my resume <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                </button>
+              </Magnet>
+              <button onClick={go} className="inline-flex items-center gap-1.5 px-2 py-4 text-base font-medium text-foreground underline decoration-odd decoration-2 underline-offset-8 transition-colors hover:text-primary">
+                Score a resume I already have <ArrowUpRight className="h-4 w-4" />
+              </button>
+            </div>
+          </div>
+          <div data-parallax className="px-2 pt-6 sm:px-10"><ResumeMock /></div>
         </div>
       </section>
 
+      {/* Visual break: the odd colour as a band */}
+      <section aria-label="Keywords an ATS looks for" className="relative z-10 -rotate-1 overflow-hidden bg-odd py-4 text-odd-foreground shadow-2xl">
+        <div className="flex w-max gap-10 whitespace-nowrap font-display text-3xl" style={{ animation: "hr-marquee 38s linear infinite" }}>
+          {[...keywords, ...keywords].map((k, i) => <span key={i} className="flex items-center gap-10">{k}<span className="h-2 w-2 rounded-full bg-odd-foreground/60" /></span>)}
+        </div>
+      </section>
+
+      {/* Statement */}
+      <section className="mx-auto max-w-5xl px-5 py-36">
+        <ScrollReveal baseOpacity={0.12} enableBlur blurStrength={6} containerClassName="" textClassName="font-display text-[clamp(1.9rem,4.4vw,3.4rem)] leading-[1.15]">
+          Many resumes are filtered by software before a person reads a word. HireReady shows you what that software sees, and what to change.
+        </ScrollReveal>
+      </section>
+
       {/* Features */}
-      <section className="container mx-auto px-6 pb-24">
-        <div className="grid md:grid-cols-3 gap-6">
-          {features.map((f) => (
-            <div key={f.title} className="rounded-xl border border-border bg-card p-6 space-y-3">
-              <div className="h-10 w-10 rounded-lg bg-accent flex items-center justify-center">
-                <f.icon className="h-5 w-5 text-primary" />
-              </div>
-              <h3 className="text-lg font-semibold text-foreground">{f.title}</h3>
-              <p className="text-sm text-muted-foreground">{f.desc}</p>
-            </div>
+      <section id="features" className="mx-auto max-w-6xl px-5 pb-32">
+        <h2 className="max-w-2xl text-[clamp(2.2rem,5vw,3.8rem)] leading-[1.02]">Everything between a blank page and a sent application</h2>
+        <div className="mt-14 grid gap-4 md:grid-cols-3">
+          {features.map((f, i) => (
+            <SpotlightCard key={f.title} theme={theme.mode} spotlightColor={theme.mode === "dark" ? `${theme.primary}55` : `${theme.primary}33`} className={cn("!rounded-2xl !p-7", f.span, i === 0 && "md:!p-9")}>
+              <f.icon className="h-6 w-6 text-primary" />
+              <h3 className="mt-8 text-xl font-semibold leading-snug">{f.title}</h3>
+              <p className="mt-2 max-w-md text-[15px] leading-relaxed text-muted-foreground">{f.body}</p>
+            </SpotlightCard>
           ))}
         </div>
       </section>
 
-      {/* Benefits */}
-      <section className="container mx-auto px-6 pb-24">
-        <div className="rounded-2xl border border-border bg-card p-10 text-center">
-          <h2 className="text-2xl font-bold text-foreground mb-8">Everything you need</h2>
-          <div className="grid grid-cols-2 md:grid-cols-3 gap-4 max-w-2xl mx-auto">
-            {benefits.map((b) => (
-              <div key={b} className="flex items-center gap-2 text-sm text-muted-foreground">
-                <CheckCircle className="h-4 w-4 text-primary shrink-0" />
-                {b}
-              </div>
-            ))}
+      {/* How it works: a real sequence, so numbered */}
+      <section id="how" className="border-y border-border bg-card/40">
+        <div className="mx-auto grid max-w-6xl gap-10 px-5 py-28 lg:grid-cols-[.8fr_1.2fr]">
+          <div className="lg:sticky lg:top-32 lg:h-fit">
+            <h2 className="text-[clamp(2.2rem,5vw,3.8rem)] leading-[1.02]">Four steps, one tab</h2>
+            <p className="mt-5 max-w-sm text-muted-foreground">From a rough draft to a resume tuned for a specific job.</p>
+            <div className="mt-10 font-display text-[8rem] leading-none text-primary tabular-nums" aria-hidden="true">0{active + 1}</div>
           </div>
+          <ol className="space-y-6">
+            {steps.map((s, i) => (
+              <li key={s.t} ref={(el) => (stepRefs.current[i] = el)} data-i={i} className={cn("rounded-2xl border p-8 transition-all duration-500", active === i ? "border-primary/60 bg-card shadow-2xl lg:scale-[1.02]" : "border-border bg-transparent opacity-50")}>
+                <h3 className="text-2xl font-semibold">{s.t}</h3>
+                <p className="mt-2 max-w-lg text-muted-foreground">{s.d}</p>
+              </li>
+            ))}
+          </ol>
         </div>
       </section>
 
-      {/* Footer */}
-      <footer className="border-t border-border py-6 text-center text-sm text-muted-foreground">
-        © {new Date().getFullYear()} HireReady. Built for job seekers.
+      {/* Numbers, all true to the product */}
+      <section className="mx-auto grid max-w-6xl gap-10 px-5 py-28 text-center sm:grid-cols-3">
+        {[{ n: 100, l: "point ATS score" }, { n: 4, l: "areas scored on their own" }, { n: 1, l: "click to a PDF" }].map((s) => (
+          <div key={s.l}>
+            <div className="font-display text-[clamp(4rem,9vw,7rem)] leading-none text-primary"><CountUp to={s.n} duration={1.6} /></div>
+            <p className="mt-2 text-muted-foreground">{s.l}</p>
+          </div>
+        ))}
+      </section>
+
+      {/* CTA */}
+      <section id="start" className="px-3 pb-24 sm:px-5">
+        <div className="mx-auto max-w-6xl overflow-hidden rounded-[2rem] bg-odd px-8 py-20 text-center text-odd-foreground sm:px-16">
+          <h2 className="mx-auto max-w-3xl text-[clamp(2.4rem,6vw,4.8rem)] leading-[1]">Your next resume is one paste away.</h2>
+          <button onClick={go} className="group mt-10 inline-flex items-center gap-2 rounded-full bg-odd-foreground px-8 py-4 text-base font-semibold text-odd transition-transform hover:scale-105 active:scale-95">
+            Start free <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+          </button>
+        </div>
+      </section>
+
+      <footer className="border-t border-border">
+        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-5 py-10 text-sm text-muted-foreground sm:flex-row">
+          <Logo markClassName="h-6 w-6 text-primary" />
+          <p>© {new Date().getFullYear()} HireReady. Built for job seekers.</p>
+        </div>
       </footer>
     </div>
   );

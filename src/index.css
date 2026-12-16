@@ -1,95 +1,88 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+@import '@fontsource-variable/plus-jakarta-sans';
+@import '@fontsource-variable/bodoni-moda';
+@import '@fontsource-variable/bodoni-moda/wght-italic.css';
+@import '@fontsource-variable/fraunces';
+@import '@fontsource-variable/fraunces/wght-italic.css';
+@import '@fontsource-variable/quicksand';
+@import '@fontsource/instrument-serif/400.css';
+@import '@fontsource/instrument-serif/400-italic.css';
+@import '@fontsource/modak/400.css';
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 @layer base {
-  :root {
-    --background: 220 14% 96%;
-    --foreground: 224 20% 15%;
-
-    --card: 0 0% 100%;
-    --card-foreground: 224 20% 15%;
-
-    --popover: 0 0% 100%;
-    --popover-foreground: 224 20% 15%;
-
-    --primary: 243 75% 59%;
-    --primary-foreground: 0 0% 100%;
-
-    --secondary: 220 14% 92%;
-    --secondary-foreground: 224 20% 15%;
-
-    --muted: 220 14% 94%;
-    --muted-foreground: 220 9% 46%;
-
-    --accent: 243 75% 96%;
-    --accent-foreground: 243 75% 59%;
-
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
-
-    --border: 220 13% 90%;
-    --input: 220 13% 90%;
-    --ring: 243 75% 59%;
-
+  [data-theme="nocturne"] {
+    --background: 268 41% 8%; --foreground: 270 43% 95%;
+    --card: 269 39% 12%; --card-foreground: 270 43% 95%;
+    --popover: 269 39% 12%; --popover-foreground: 270 43% 95%;
+    --primary: 264 77% 75%; --primary-foreground: 268 41% 8%;
+    --secondary: 268 39% 15%; --secondary-foreground: 270 43% 95%;
+    --muted: 268 39% 15%; --muted-foreground: 270 18% 66%;
+    --accent: 268 39% 15%; --accent-foreground: 270 43% 95%;
+    --destructive: 0 72% 58%; --destructive-foreground: 0 0% 100%;
+    --border: 264 35% 22%; --input: 264 35% 22%; --ring: 264 77% 75%;
+    --odd: 68 84% 68%; --odd-foreground: 68 71% 7%;
+    --magic: 68 84% 68%; --magic-foreground: 68 71% 7%;
+    --sidebar-background: 269 39% 12%; --sidebar-foreground: 270 18% 66%;
+    --sidebar-primary: 264 77% 75%; --sidebar-primary-foreground: 268 41% 8%;
+    --sidebar-accent: 268 39% 15%; --sidebar-accent-foreground: 270 43% 95%;
+    --sidebar-border: 264 35% 22%; --sidebar-ring: 264 77% 75%;
+    --lens-bg: 268 41% 8%; --lens-card: 269 39% 12%; --lens-foreground: 270 43% 95%;
+    --lens-muted: 268 39% 15%; --lens-muted-fg: 270 18% 66%; --lens-border: 264 35% 22%; --lens-accent: 268 39% 15%;
+    --font-display: 'Bodoni Moda Variable', Georgia, serif; --font-body: 'Plus Jakarta Sans Variable', system-ui, sans-serif;
+    --radius: 0.75rem;
+  }
+  [data-theme="tidewater"] {
+    --background: 190 66% 7%; --foreground: 155 33% 93%;
+    --card: 191 54% 10%; --card-foreground: 155 33% 93%;
+    --popover: 191 54% 10%; --popover-foreground: 155 33% 93%;
+    --primary: 166 57% 64%; --primary-foreground: 183 73% 6%;
+    --secondary: 195 53% 15%; --secondary-foreground: 155 33% 93%;
+    --muted: 195 53% 15%; --muted-foreground: 169 17% 63%;
+    --accent: 195 53% 15%; --accent-foreground: 155 33% 93%;
+    --destructive: 0 72% 58%; --destructive-foreground: 0 0% 100%;
+    --border: 189 44% 19%; --input: 189 44% 19%; --ring: 166 57% 64%;
+    --odd: 11 100% 68%; --odd-foreground: 12 79% 7%;
+    --magic: 11 100% 68%; --magic-foreground: 12 79% 7%;
+    --sidebar-background: 191 54% 10%; --sidebar-foreground: 169 17% 63%;
+    --sidebar-primary: 166 57% 64%; --sidebar-primary-foreground: 183 73% 6%;
+    --sidebar-accent: 195 53% 15%; --sidebar-accent-foreground: 155 33% 93%;
+    --sidebar-border: 189 44% 19%; --sidebar-ring: 166 57% 64%;
+    --lens-bg: 190 66% 7%; --lens-card: 191 54% 10%; --lens-foreground: 155 33% 93%;
+    --lens-muted: 195 53% 15%; --lens-muted-fg: 169 17% 63%; --lens-border: 189 44% 19%; --lens-accent: 195 53% 15%;
+    --font-display: 'Fraunces Variable', Georgia, serif; --font-body: 'Quicksand Variable', system-ui, sans-serif;
+    --radius: 1rem;
+  }
+  [data-theme="porcelain"] {
+    --background: 249 47% 97%; --foreground: 240 55% 15%;
+    --card: 0 0% 100%; --card-foreground: 240 55% 15%;
+    --popover: 0 0% 100%; --popover-foreground: 240 55% 15%;
+    --primary: 236 67% 50%; --primary-foreground: 0 0% 100%;
+    --secondary: 248 62% 95%; --secondary-foreground: 240 55% 15%;
+    --muted: 248 62% 95%; --muted-foreground: 239 18% 45%;
+    --accent: 248 62% 95%; --accent-foreground: 240 55% 15%;
+    --destructive: 0 72% 58%; --destructive-foreground: 0 0% 100%;
+    --border: 245 42% 90%; --input: 245 42% 90%; --ring: 236 67% 50%;
+    --odd: 42 100% 50%; --odd-foreground: 40 100% 8%;
+    --magic: 42 100% 50%; --magic-foreground: 40 100% 8%;
+    --sidebar-background: 0 0% 100%; --sidebar-foreground: 239 18% 45%;
+    --sidebar-primary: 236 67% 50%; --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 248 62% 95%; --sidebar-accent-foreground: 240 55% 15%;
+    --sidebar-border: 245 42% 90%; --sidebar-ring: 236 67% 50%;
+    --lens-bg: 249 47% 97%; --lens-card: 0 0% 100%; --lens-foreground: 240 55% 15%;
+    --lens-muted: 248 62% 95%; --lens-muted-fg: 239 18% 45%; --lens-border: 245 42% 90%; --lens-accent: 248 62% 95%;
+    --font-display: 'Instrument Serif', Georgia, serif; --font-body: 'Plus Jakarta Sans Variable', system-ui, sans-serif;
     --radius: 0.5rem;
-
-    --sidebar-background: 0 0% 98%;
-    --sidebar-foreground: 240 5.3% 26.1%;
-    --sidebar-primary: 240 5.9% 10%;
-    --sidebar-primary-foreground: 0 0% 98%;
-    --sidebar-accent: 240 4.8% 95.9%;
-    --sidebar-accent-foreground: 240 5.9% 10%;
-    --sidebar-border: 220 13% 91%;
-    --sidebar-ring: 217.2 91.2% 59.8%;
-
-    --magic: 270 80% 60%;
-    --magic-foreground: 0 0% 100%;
-
-    --lens-bg: 228 20% 10%;
-    --lens-card: 228 20% 14%;
-    --lens-foreground: 220 20% 95%;
-    --lens-muted: 228 18% 18%;
-    --lens-muted-fg: 220 12% 55%;
-    --lens-border: 228 16% 22%;
-    --lens-accent: 243 50% 25%;
   }
 
-  .dark {
-    --background: 224 20% 8%;
-    --foreground: 210 40% 98%;
-    --card: 224 20% 12%;
-    --card-foreground: 210 40% 98%;
-    --popover: 224 20% 12%;
-    --popover-foreground: 210 40% 98%;
-    --primary: 243 75% 59%;
-    --primary-foreground: 0 0% 100%;
-    --secondary: 217.2 32.6% 17.5%;
-    --secondary-foreground: 210 40% 98%;
-    --muted: 217.2 32.6% 17.5%;
-    --muted-foreground: 215 20.2% 65.1%;
-    --accent: 217.2 32.6% 17.5%;
-    --accent-foreground: 210 40% 98%;
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 210 40% 98%;
-    --border: 217.2 32.6% 17.5%;
-    --input: 217.2 32.6% 17.5%;
-    --ring: 212.7 26.8% 83.9%;
-    --magic: 270 80% 60%;
-    --magic-foreground: 0 0% 100%;
-  }
-}
-
-@layer base {
-  * {
-    @apply border-border;
-  }
-
-  body {
-    @apply bg-background text-foreground font-sans;
-  }
+  * { @apply border-border; }
+  html { scroll-behavior: auto; }
+  body { @apply bg-background text-foreground; font-family: var(--font-body); -webkit-font-smoothing: antialiased; }
+  h1, h2, .font-display { font-family: var(--font-display); letter-spacing: -0.01em; }
+  ::selection { background: hsl(var(--odd)); color: hsl(var(--odd-foreground)); }
+  :focus-visible { outline: 2px solid hsl(var(--odd)); outline-offset: 3px; }
 }
 
 .lens-theme {
@@ -100,3 +93,19 @@
   --muted: var(--lens-muted);
   --muted-foreground: var(--lens-muted-fg);
 }
+
+/* film grain over the whole app: reads as paper/print, not flat screen */
+.grain::after {
+  content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 60; opacity: .07; mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+[data-theme="porcelain"] .grain::after { opacity: .05; mix-blend-mode: multiply; }
+
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
+
+@keyframes hr-marquee { to { transform: translateX(-50%); } }
+@keyframes hr-pulse { 0%,100% { opacity: .35 } 50% { opacity: 1 } }
+@keyframes hr-draw { to { stroke-dashoffset: 0; } }
+@keyframes hr-pop { from { transform: scale(0); opacity: 0 } to { transform: scale(1); opacity: 1 } }
+@keyframes hr-rise { from { transform: translateY(110%); } to { transform: none; } }
+@keyframes hr-ring { from { stroke-dashoffset: 238.76; } }

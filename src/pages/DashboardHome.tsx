@@ -69,11 +69,11 @@ export default function DashboardHome() {
     <div className="p-6 max-w-5xl mx-auto space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-foreground">My Resumes</h1>
-          <p className="text-sm text-muted-foreground">Manage and edit your resumes</p>
+          <h1 className="text-5xl font-medium text-foreground">My resumes</h1>
+          <p className="mt-1 text-muted-foreground">Edit, score and match every version in one place.</p>
         </div>
-        <Button onClick={createResume} className="gap-2">
-          <Plus className="h-4 w-4" /> New Resume
+        <Button onClick={createResume} className="gap-2 rounded-full">
+          <Plus className="h-4 w-4" /> New resume
         </Button>
       </div>
 
@@ -99,7 +99,7 @@ export default function DashboardHome() {
           {resumes.map((r) => (
             <div
               key={r.id}
-              className="group rounded-xl border border-border bg-card p-5 space-y-3 hover:border-primary/30 transition-colors"
+              className="group rounded-xl border border-border bg-card p-5 space-y-3 hover:-translate-y-1 hover:border-primary/50 hover:shadow-xl transition-all duration-300"
             >
               <div className="flex items-start justify-between">
                 <div className="h-10 w-10 rounded-lg bg-accent flex items-center justify-center">

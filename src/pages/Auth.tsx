@@ -4,7 +4,9 @@ import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { FileText, Mail, Lock, Loader2, ArrowLeft } from "lucide-react";
+import { Logo } from "@/components/brand/Logo";
+import Backdrop from "@/components/landing/Backdrop";
+import { Mail, Lock, Loader2, ArrowLeft } from "lucide-react";
 import { toast } from "sonner";
 import { useAuth } from "@/contexts/AuthContext";
 import { useEffect } from "react";
@@ -50,21 +52,13 @@ export default function Auth() {
   return (
     <div className="min-h-screen flex bg-background">
       {/* Left - Branding */}
-      <div className="hidden lg:flex lg:w-1/2 bg-primary items-center justify-center p-12">
-        <div className="max-w-md text-primary-foreground">
-          <div className="flex items-center gap-3 mb-8">
-            <div className="h-12 w-12 rounded-xl bg-primary-foreground/20 flex items-center justify-center">
-              <FileText className="h-6 w-6" />
-            </div>
-            <span className="text-3xl font-bold tracking-tight">
-              Resum<span className="opacity-80">AI</span>
-            </span>
-          </div>
-          <h1 className="text-4xl font-bold mb-4 leading-tight">
-            Build ATS-optimized resumes with AI
-          </h1>
-          <p className="text-lg opacity-80">
-            Create professional resumes, get AI-powered feedback, and land more interviews.
+      <div className="relative isolate hidden overflow-hidden border-r border-border lg:flex lg:w-1/2 items-end p-14">
+        <Backdrop />
+        <div className="relative max-w-md">
+          <Logo className="mb-10" markClassName="h-9 w-9 text-primary" />
+          <h1 className="text-5xl leading-[1.02] font-medium">Build the resume the filter lets through.</h1>
+          <p className="mt-5 text-lg text-muted-foreground">
+            Live preview, an ATS score out of 100, and a match against the job you want.
           </p>
         </div>
       </div>
@@ -82,7 +76,7 @@ export default function Auth() {
           </Button>
 
           <div>
-            <h2 className="text-2xl font-bold text-foreground">
+            <h2 className="text-4xl font-medium text-foreground">
               {isLogin ? "Welcome back" : "Create account"}
             </h2>
             <p className="text-muted-foreground mt-1">
@@ -120,7 +114,7 @@ export default function Auth() {
                 />
               </div>
             </div>
-            <Button type="submit" className="w-full gap-2" disabled={loading}>
+            <Button type="submit" className="w-full gap-2 rounded-full h-11 text-base font-semibold" disabled={loading}>
               {loading && <Loader2 className="h-4 w-4 animate-spin" />}
               {isLogin ? "Sign In" : "Create Account"}
             </Button>
