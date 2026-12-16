@@ -14,12 +14,14 @@ import DashboardAts from "./pages/DashboardAts";
 import DashboardLens from "./pages/DashboardLens";
 import DashboardSettings from "./pages/DashboardSettings";
 import NotFound from "./pages/NotFound";
+import Splash from "@/components/brand/Splash";
 
 const queryClient = new QueryClient();
 
 const App = () => (
   <QueryClientProvider client={queryClient}>
     <AuthProvider>
+      <Splash />
       <TooltipProvider>
         <Toaster />
         <Sonner />

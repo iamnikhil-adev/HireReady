@@ -7,8 +7,8 @@ export default function DashboardSettings() {
 
   return (
     <div className="p-6 max-w-xl mx-auto space-y-6">
-      <h1 className="text-2xl font-bold text-foreground">Settings</h1>
-      <div className="rounded-xl border border-border bg-card p-6 space-y-4">
+      <h1 className="text-5xl text-foreground">Settings</h1>
+      <div className="rounded-2xl border border-border bg-card p-6 shadow-sm space-y-4">
         <div className="flex items-center gap-3">
           <div className="h-10 w-10 rounded-full bg-accent flex items-center justify-center">
             <User className="h-5 w-5 text-primary" />
@@ -19,7 +19,7 @@ export default function DashboardSettings() {
           </div>
         </div>
         <Button variant="outline" onClick={signOut} className="gap-2 text-destructive hover:text-destructive">
-          <LogOut className="h-4 w-4" /> Sign Out
+          <LogOut className="h-4 w-4" /> Sign out
         </Button>
       </div>
     </div>

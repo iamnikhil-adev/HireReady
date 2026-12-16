@@ -184,7 +184,7 @@ export default function DashboardAts() {
         <div className="h-16 w-16 rounded-2xl bg-accent mx-auto flex items-center justify-center">
           <Target className="h-8 w-8 text-primary" />
         </div>
-        <h2 className="text-xl font-semibold text-foreground">No resumes to analyze</h2>
+        <h2 className="text-3xl text-foreground">No resumes to analyze</h2>
         <p className="text-muted-foreground">Create a resume first, then come back to analyze it.</p>
       </div>
     );
@@ -195,8 +195,8 @@ export default function DashboardAts() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-end gap-4">
         <div className="flex-1">
-          <h1 className="text-2xl font-bold text-foreground flex items-center gap-2">
-            <Target className="h-6 w-6 text-primary" /> ATS Review
+          <h1 className="text-5xl text-foreground flex items-center gap-3">
+            <Target className="h-8 w-8 text-primary" /> ATS review
           </h1>
           <p className="text-sm text-muted-foreground mt-1">AI-powered resume analysis for applicant tracking systems</p>
         </div>

@@ -15,6 +15,7 @@ import {
   useSidebar,
 } from "@/components/ui/sidebar";
 import { Button } from "@/components/ui/button";
+import { Logo, LogoMark } from "@/components/brand/Logo";
 
 const navItems = [
   { title: "Home", url: "/dashboard", icon: Home },
@@ -34,13 +35,8 @@ export function DashboardSidebar() {
     <Sidebar collapsible="icon">
       <SidebarContent>
         <SidebarGroup>
-          <SidebarGroupLabel>
-            <div className="flex items-center gap-2">
-              <div className="h-6 w-6 rounded-md bg-primary flex items-center justify-center shrink-0">
-                <FileText className="h-3 w-3 text-primary-foreground" />
-              </div>
-              {!collapsed && <span className="font-bold text-foreground">HireReady</span>}
-            </div>
+          <SidebarGroupLabel className="h-14 px-3">
+            {collapsed ? <LogoMark className="h-6 w-6 text-primary" /> : <Logo markClassName="h-6 w-6 text-primary" className="[&_span]:text-xl" />}
           </SidebarGroupLabel>
           <SidebarGroupContent>
             <SidebarMenu>
@@ -51,7 +47,7 @@ export function DashboardSidebar() {
                       to={item.url}
                       end={item.url === "/dashboard"}
                       className="hover:bg-sidebar-accent/50"
-                      activeClassName="bg-sidebar-accent text-primary font-medium"
+                      activeClassName="bg-sidebar-accent text-foreground font-semibold shadow-[inset_2px_0_0_hsl(var(--odd))]"
                     >
                       <item.icon className="mr-2 h-4 w-4" />
                       {!collapsed && <span>{item.title}</span>}
